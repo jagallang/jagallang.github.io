@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>엘케이 포트폴리오 - 현장에서 문제를 찾고 기술로 해결하는 개발자</title>
 <meta name="description" content="경찰 실무 AI, 행정문서 자동화, 공공데이터 SaaS를 직접 설계·배포하는 1인 개발자 포트폴리오">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%231f5fd6%22/%3E%3Cpath%20d%3D%22M11%2010v20h9%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M24%2010v20M33%2010l-9%2010%209%2010%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -34,7 +35,8 @@ h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:12px}
 /* nav */
 nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:20px;text-decoration:none;letter-spacing:.02em}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:.04em;color:var(--ink)}
+.logo .mark{width:34px;height:34px;color:var(--acc);flex:none}
 nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav ul a{display:block;padding:8px 10px;text-decoration:none;color:var(--mute);border-radius:8px;font-size:15px}
 nav ul a:hover,nav ul a:focus-visible{color:var(--ink);background:var(--soft)}
@@ -123,7 +125,7 @@ form.req{display:grid;gap:14px;background:var(--bg);border:1px solid var(--line)
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="logo" href="#home">엘케이</a>
+  <a class="logo" href="#home" aria-label="LK 홈"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="currentColor"/><path d="M11 10v20h9" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 10v20M33 10l-9 10 9 10" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LK</span></a>
   <ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li><li><a href="#hire">외주 의뢰</a></li></ul>
 </div></nav>
 
