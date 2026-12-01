@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isan's Portfolio - 도전적인 개발자</title>
+<meta name="description" content="경찰 실무 AI, 행정문서 자동화, 공공데이터 SaaS를 직접 설계·배포하는 1인 개발자 포트폴리오">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 담백한 개인 포트폴리오, 실제 운영 중인 서비스 중심
+IDEA: 현장 업무 수첩처럼 분야별로 정리된 프로젝트 목록
+PICTURE: 히어로 오른쪽에 대표 서비스 지표 카드 묶음
+COLOUR and TYPE: 흰 바탕, 짙은 남색 잉크, 파랑 강조 / Noto Sans KR
+LAYOUT: 상단 내비 → 히어로 → About → 분야 필터 + 프로젝트 그리드 → Skills → Contact
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f141b);--soft:light-dark(#f3f6fa,#171e28);--line:light-dark(#dfe5ee,#2a3442);
+--ink:light-dark(#121a26,#e9eef5);--mute:light-dark(#566275,#9aa7b8);--acc:light-dark(#1f5fd6,#6ea2ff);--acc2:light-dark(#e8f0fe,#1c2a44)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(48px,7vw,96px) 0}
+.alt{background:var(--soft)}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:12px}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 32px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;text-decoration:none;letter-spacing:.02em}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{display:block;padding:8px 10px;text-decoration:none;color:var(--mute);border-radius:8px;font-size:15px}
+nav ul a:hover,nav ul a:focus-visible{color:var(--ink);background:var(--soft)}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+.hero h1 span{display:block}
+.hero p{color:var(--mute);font-size:17px;max-width:46ch;margin:20px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;border:1.5px solid var(--acc)}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.sec{color:var(--acc)}
+.btn:focus-visible,.chip:focus-visible,.go:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat b{display:block;font-size:clamp(26px,3.4vw,34px);font-weight:800;color:var(--acc);white-space:nowrap}
+.stat span{font-size:14px;color:var(--mute)}
+.stat.wide{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:20px;background:linear-gradient(160deg,var(--acc2),var(--soft));border:1px solid var(--line);display:grid;place-items:center}
+.portrait svg{width:58%;height:auto}
+.nums{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px}
+.nums b{display:block;font-size:30px;font-weight:800;color:var(--acc)}
+.nums span{font-size:14px;color:var(--mute)}
+/* projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:160px;display:flex;align-items:end;padding:16px;color:#fff;font-weight:800;font-size:22px}
+.thumb.img{padding:0}.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.head{display:flex;gap:14px;align-items:center;padding:18px 18px 0}
+.mini{flex:none;width:64px;height:64px;border-radius:14px;object-fit:cover;border:1px solid var(--line);background:#fff}
+.mini.txt{display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;border:0}
+.head .cat{display:block}
+.body{padding:14px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{font-size:19px}
+.cat{font-size:13px;color:var(--mute)}
+.award{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:6px;background:light-dark(#fff4d6,#3a2f10);color:light-dark(#8a5a00,#ffd46b)}
+.body p{margin:0;color:var(--mute);font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--acc2);color:var(--acc)}
+.go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--acc);text-decoration:none;font-size:15px}
+.go.off{color:var(--mute);font-weight:500}
+.count{font-size:14px;color:var(--mute);margin:-12px 0 20px}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sk{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
+.sk h3{font-size:18px;margin-bottom:14px}
+.row{margin-bottom:14px}
+.row div:first-child{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.bar{height:8px;border-radius:99px;background:var(--soft)}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--acc)}
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.info{display:grid;gap:14px}
+.info div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.info small{display:block;color:var(--mute);font-size:13px}
+.info a,.info b{font-weight:700;text-decoration:none;font-size:17px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
+@media(max-width:860px){.hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}.portrait{max-width:320px}}
+@media(max-width:600px){nav ul a{padding:8px 7px;font-size:14px}.board{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#home">ISAN</a>
+  <ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<section class="band hero" id="home"><div class="wrap">
+  <div>
+    <h1><span>안녕하세요,</span><span>I'm Isan,</span><span>도전적인 개발자</span></h1>
+    <p>웹과 모바일을 아우르며 사용자 경험을 개선하는 개발자입니다. 현장에서 실제로 쓰이는 서비스를 직접 설계하고 배포합니다.</p>
+    <div class="btns"><a class="btn pri" href="#projects">프로젝트 보기</a><a class="btn sec" href="#contact">연락하기</a></div>
+  </div>
+  <div class="board" aria-label="대표 서비스 지표">
+    <div class="stat"><b>2,100+</b><span>폴스터디 이용자 (광고 없이 입소문)</span></div>
+    <div class="stat"><b>7,500+</b><span>알비서 최근 30일 순방문자</span></div>
+    <div class="stat"><b>700명</b><span>알비서 하루 최대 방문자</span></div>
+    <div class="stat"><b>94.95%</b><span>알비서 낙찰가 예측 적중률</span></div>
+    <div class="stat wide"><span><b>2,000건+</b>알비서 분석엔진 하루 문서 분석</span><a class="go" href="#projects">전체 프로젝트 →</a></div>
+  </div>
+</div></section>
+
+<section class="band alt about" id="about"><div class="wrap">
+  <div class="portrait" aria-hidden="true"><svg viewBox="0 0 100 120"><circle cx="50" cy="38" r="22" fill="currentColor" opacity=".25"/><path d="M10 118c0-26 18-42 40-42s40 16 40 42z" fill="currentColor" opacity=".25"/></svg></div>
+  <div>
+    <h2>About Me</h2>
+    <p class="lead">사용자 중심의 디지털 경험을 만드는 것을 즐깁니다. 프론트엔드부터 백엔드까지 전체 웹 서비스를 구축해 왔고, 사회 문제 해결과 새로운 기술 학습, 팀 협업에 관심이 많습니다.</p>
+    <div class="nums"><div><b>3년+</b><span>경력</span></div><div><b>25+</b><span>완료 프로젝트</span></div><div><b>15+</b><span>고객</span></div><div><b>등록 1 · 출원 4</b><span>특허</span></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="projects"><div class="wrap">
+  <h2>Featured Projects</h2>
+  <p class="lead">직접 기획·개발·배포한 서비스입니다.</p>
+  <div class="filters" role="group" aria-label="분야 필터" id="filters"></div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band alt" id="skills"><div class="wrap">
+  <h2>Technical Skills</h2>
+  <p class="lead">주로 사용하는 기술과 숙련도입니다.</p>
+  <div class="skills" id="sk"></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Get In Touch</h2>
+    <p class="lead">새로운 기회와 협업 제안을 언제나 환영합니다. 빠르게 답변드리겠습니다.</p>
+    <a class="btn pri" href="mailto:episode0611@gmail.com">메시지 보내기</a>
+  </div>
+  <div class="info">
+    <div><small>이메일</small><a href="mailto:episode0611@gmail.com">episode0611@gmail.com</a></div>
+    <div><small>전화</small><a href="tel:031-394-9341">031-394-9341</a></div>
+    <div><small>위치</small><b>서울, 대한민국</b></div>
+  </div>
+</div></section>
+
+<footer>© 2024 Isan's Portfolio. All rights reserved.</footer>
+
+<script>
+{
+const P=[
+ {n:"폴스터디",c:"경찰·행정",col:"#1f4fa8",img:"images/polstudy.jpg",d:"지역경찰 현장실무 매뉴얼·가이드·법령 검색과 AI 챗봇, 익명 게시판을 갖춘 서비스. 광고 없이 입소문으로 이용자 2,100명 이상이 현장에서 사용 중입니다.",t:["Vanilla JS","Firebase","Gemini RAG","벡터 검색"],u:"https://pols.kr"},
+ {n:"포졸AI",c:"경찰·행정",col:"#2b3f73",d:"경찰 업무 규정(예규) 기반 RAG 챗봇. 답변마다 참고한 문서 출처를 함께 보여줍니다.",t:["RAG","LLM","DGX Spark"],u:""},
+ {n:"폴스크라임",c:"경찰·행정",col:"#3a4a8c",d:"경찰 작성문서를 자동생성해 한글(HWPX) 파일로 출력하는 프로토타입. 경찰청 내부 공모전 출품작입니다.",t:["HWPX","LLM","문서 자동화"],u:""},
+ {n:"메타한글",c:"경찰·행정",col:"#14606b",d:"브라우저에서 바로 쓰는 한글(HWPX) 문서편집기. 설치 없이 HWPX 문서를 열고 편집해 다시 HWPX로 저장합니다. 관련 기술 특허 출원.",t:["HWPX","TipTap","브라우저 에디터","특허"],u:""},
+ {n:"마운틴아이",c:"방산·안전",col:"#5a3a1e",award:"개발 중",d:"산불 감시용 열영상 카메라 영상을 자동으로 분석하는 하드웨어와 소프트웨어를 함께 개발하고 있습니다.",t:["열영상","영상 분석","하드웨어","산불 감시"],u:""},
+ {n:"VARDS-AI",c:"방산·안전",col:"#3d4a2a",award:"D4D 방산 해커톤 특별상",d:"저가 센서로 드론을 소리로 탐지하는 대드론 음향탐지 시스템. 운용자가 현장에서 배경음 보정·오탐 등록·새 드론 등록으로 바로 학습시킬 수 있습니다. 코리아디펜스 해커톤(D4D) 특별상 수상.",t:["음향 탐지","AI","센서","대드론"],u:""},
+ {n:"알비서",c:"SaaS·서비스",col:"#0f6e4f",d:"나라장터 입찰 공고를 실시간 수집·분석하는 조달 정보 서비스. 최근 30일 순방문자 7,500명, 하루 최대 700명이 찾는 서비스입니다. 자체 분석엔진이 매일 2,000건 이상의 공고 문서를 분석하며, 낙찰가 예측 적중률은 94.95%입니다.",t:["Python","LLM","DGX Spark","데이터 수집"],u:"https://al-biseo.com"},
+ {n:"위플리 뉴스",c:"SaaS·서비스",col:"#7a3db8",img:"images/weeply.jpg",d:"104개 언론사의 기사를 매일 2만 건 이상 수집·분석해 기관 맞춤 언론동향 리포트를 발행하는 서비스. 키워드 검색, 맞춤형 리포트 발행, AI 분석을 제공합니다.",t:["FastAPI","PostgreSQL","pgvector","Railway"],u:"https://weeply-production.up.railway.app/"},
+ {n:"산불나우",c:"방산·안전",col:"#b5471d",img:"images/sanbul.jpg",d:"전국 산불 이력·사진·뉴스·위성·위험예보 자료를 사건별로 묶어 지도로 보여주는 민간 산불 정보 서비스.",t:["Python","PostGIS","Vite","MapLibre GL"],u:"https://sanbul.kr"},
+ {n:"보상드림",c:"SaaS·서비스",col:"#8a6a12",img:"images/bosang.jpg",d:"보상관리사 자격시험 문제은행을 간격 반복으로 학습하는 설치형 웹앱. 오프라인에서도 동작합니다.",t:["JavaScript","PWA","Service Worker"],u:"https://jagallang.github.io/bosang/"},
+ {n:"마이비지니스카드",c:"앱·기타",col:"#5b3ea6",img:"images/bizcard.jpg",d:"서버 없이 동작하는 웹명함. 명함 이미지·QR 생성, 링크 공유, 연락처(.vcf) 저장, 문자로 명함 보내기.",t:["JavaScript","QR","Web Share API"],u:"https://jagallang.github.io/my_business_card/"},
+ {n:"택시드림",c:"앱·기타",col:"#c08a00",d:"개인택시 면허 거래를 서류 대행 중심의 안전거래로 연결하는 서비스.",t:["기술 스택 입력 필요"],u:""},
+ {n:"큐튜브",c:"앱·기타",col:"#c2253b",d:"아이들을 위한 안전한 유튜브 시청 앱. 부모 PIN 보호, 채널 관리, 시청 보상, AI 시청 리포트.",t:["Flutter","Rails 7.1","PostgreSQL","Redis"],u:"https://play.google.com/store/apps/details?id=com.qtube.qtube"},
+ {n:"한글쓰기 단어카드",c:"앱·기타",col:"#d1572a",d:"아이들이 단어카드로 한글 쓰기를 익히는 학습 앱(SM키즈). Google Play에서 운영 중입니다.",t:["Flutter","Dart","교육"],u:"https://play.google.com/store/apps/details?id=com.smartkids.writing"},
+ {n:"그린창",c:"외주",col:"#1d7a5a",img:"images/greenchang.jpg",d:"수도권 아파트 창문청소 업체 그린창의 홈페이지(외주 제작). 서비스·회사 소개, 시공 전후 사진, 견적 신청(구글폼)과 카카오톡 상담 연결, 검색 노출용 사이트맵 구성.",t:["HTML5","CSS3","JavaScript","SEO"],u:"https://jagallang.github.io/green_chang/"},
+ {n:"조아홈",c:"외주",col:"#1f3b5c",img:"images/joahome.jpg",d:"미국 텍사스 DFW 지역 집수리 업체 JOA Home의 한·영 홈페이지(외주 제작). 무료 견적·긴급방문 신청, 예약 가능 일정 확인, 시공 사례, 관리자 페이지를 갖췄습니다.",t:["Next.js","TypeScript","Firebase","다국어(i18n)"],u:"https://joahome-web--joahome-prod.us-central1.hosted.app/ko"},
+ {n:"POL PHOTO",c:"앱·기타",col:"#2f6b8f",d:"사진 편집 및 앨범 제작 Flutter 앱",t:["Flutter","Dart","PDF","Photo Editing"],u:"https://rephoto-88741.web.app/"},
+ {n:"파이어제로",c:"방산·안전",col:"#a63a1a",d:"국내 산불 10년 통계를 분석해 원인·계절·지역 패턴과 AI 기반 예방·대응 방안을 보여주는 대시보드. 2025년 의성 산불 사례 분석과 엑셀 데이터 업로드 지원.",t:["React","Vite","Chart.js","Leaflet","Firebase"],u:"https://fire-39f4c.web.app/"},
+ {n:"버그캐시",c:"앱·기타",col:"#2d7a3e",d:"버그를 찾고 보상을 받는 앱 테스트 플랫폼",t:["Flutter","Dart","Firebase","Rewards"],u:"https://bugcash.web.app/"}
+];
+const S=[["Frontend",[["HTML/CSS",90],["JavaScript/TypeScript",85],["React/Vue.js",80]]],["Backend",[["Node.js/Express",85],["Python/Django",75],["Database (SQL/NoSQL)",80]]],["Mobile & Others",[["Flutter/Dart",70],["Git/GitHub",90],["Docker/AWS",65]]]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cats=["전체","경찰·행정","방산·안전","SaaS·서비스","앱·기타","외주"];
+const fEl=document.getElementById("filters"),gEl=document.getElementById("grid"),cEl=document.getElementById("count");
+let cur="전체";
+const render=()=>{
+  const list=P.filter(p=>cur==="전체"||p.c===cur);
+  cEl.textContent=list.length+"개 프로젝트";
+  gEl.innerHTML=list.map(p=>`<article class="card"><div class="head">${p.img?`<img class="mini" src="${esc(p.img)}" alt="${esc(p.n)} 화면" loading="lazy">`:`<span class="mini txt" style="background:${p.col}">${esc(p.n.slice(0,2))}</span>`}<div><span class="cat">${esc(p.c)}</span><h3>${esc(p.n)}</h3></div></div><div class="body">${p.award?`<span class="award">${esc(p.award)}</span>`:""}<p>${esc(p.d)}</p><div class="tags">${p.t.map(t=>`<span>${esc(t)}</span>`).join("")}</div>${p.u?`<a class="go" href="${esc(p.u)}" target="_blank" rel="noopener">사이트 보기 →</a>`:`<span class="go off">링크 준비 중</span>`}</div></article>`).join("");
+  fEl.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cur));
+};
+fEl.innerHTML=cats.map(c=>`<button class="chip" type="button" data-c="${c}" aria-pressed="false">${c}</button>`).join("");
+fEl.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){cur=b.dataset.c;render();}});
+document.getElementById("sk").innerHTML=S.map(([h,rows])=>`<div class="sk"><h3>${h}</h3>${rows.map(([k,v])=>`<div class="row"><div><span>${k}</span><span>${v}%</span></div><div class="bar"><i style="width:${v}%"></i></div></div>`).join("")}</div>`).join("");
+render();
+}
+</script>
+</body>
+</html>
