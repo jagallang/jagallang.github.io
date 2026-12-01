@@ -5,22 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>엘케이 포트폴리오 - 현장의 문제를 기술로 해결하는 도전하는 개발자</title>
 <meta name="description" content="경찰 실무 AI, 행정문서 자동화, 공공데이터 SaaS를 직접 설계·배포하는 1인 개발자 포트폴리오">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%231f5fd6%22/%3E%3Cpath%20d%3D%22M11%2010v20h9%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M24%2010v20M33%2010l-9%2010%209%2010%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="https://cqcllandingpage.web.app/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Roboto:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: 담백한 개인 포트폴리오, 실제 운영 중인 서비스 중심
 IDEA: 현장 업무 수첩처럼 분야별로 정리된 프로젝트 목록
 PICTURE: 히어로 오른쪽에 대표 서비스 지표 카드 묶음
-COLOUR and TYPE: 흰 바탕, 짙은 남색 잉크, 파랑 강조 / Noto Sans KR
+COLOUR and TYPE: CQCL과 통일 — 검정 바탕, 시안(#00e1ff) 강조, 유리 카드 / Orbitron 제목 + Roboto·Noto Sans KR 본문
 LAYOUT: 상단 내비 → 히어로 → About → 분야 필터 + 프로젝트 그리드 → Skills → Contact
 */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f141b);--soft:light-dark(#f3f6fa,#171e28);--line:light-dark(#dfe5ee,#2a3442);
---ink:light-dark(#121a26,#e9eef5);--mute:light-dark(#566275,#9aa7b8);--acc:light-dark(#1f5fd6,#6ea2ff);--acc2:light-dark(#e8f0fe,#1c2a44)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0A0A0A;--soft:rgba(18,18,18,.55);--line:rgba(255,255,255,.1);--ink:#e5e5e5;--mute:#a3a3a3;--acc:#00e1ff;--acc2:rgba(0,225,255,.1)}
+
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -124,11 +122,50 @@ form.req{display:grid;gap:14px;background:var(--bg);border:1px solid var(--line)
 @media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}.portrait{max-width:320px}}
 @media(max-width:600px){nav ul a{padding:8px 7px;font-size:14px}.board{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+/* ===== CQCL 디자인 통일 ===== */
+body{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;color:var(--ink)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:40px 40px;animation:gridMove 20s linear infinite}
+@keyframes gridMove{to{background-position:-80px -80px}}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}}
+h1,h2,h3{font-family:"Orbitron","Noto Sans KR",sans-serif;letter-spacing:.02em}
+h2{color:#fff}
+.alt{background:rgba(23,23,23,.5)}
+nav{background:rgba(0,0,0,.5);border-bottom:1px solid var(--line)}
+nav ul a{color:#d4d4d4;text-transform:uppercase;font-size:14px;letter-spacing:.06em}
+nav ul a:hover,nav ul a:focus-visible{color:var(--acc);background:transparent}
+.hero{background:radial-gradient(ellipse at 50% 40%,rgba(0,225,255,.12) 0%,transparent 65%)}
+.hero h1{color:#fff;text-shadow:0 0 25px rgba(0,225,255,.45)}
+.hero p{color:#cfcfcf}
+.btn{border-radius:.5rem;letter-spacing:1px;transition:all .3s ease}
+.btn.pri{background:var(--acc);color:#0A0A0A;border-color:var(--acc)}
+.btn.pri:hover{background:transparent;color:#fff;box-shadow:0 0 20px var(--acc)}
+.btn.sec{color:var(--acc);border-color:var(--acc);background:transparent}
+.btn.sec:hover{box-shadow:0 0 16px rgba(0,225,255,.5)}
+.stat,.card,.sk,.info div,.svc div,form.req,.portrait,.biz{background:rgba(18,18,18,.5);border:1px solid var(--line);backdrop-filter:blur(10px);border-radius:1rem}
+.card,.svc div,.stat{transition:transform .4s,box-shadow .4s,border-color .4s}
+.card:hover,.svc div:hover,.stat:hover{transform:translateY(-6px);border-color:rgba(0,225,255,.5);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.stat b,.nums b{color:var(--acc);font-family:"Orbitron","Noto Sans KR",sans-serif}
+.mini{background:#111;border-color:var(--line);filter:grayscale(100%) brightness(.85);transition:filter .4s}
+.card:hover .mini{filter:none}
+.mini.txt{background:#111!important;color:var(--acc);font-family:"Orbitron","Noto Sans KR",sans-serif;border:1px solid var(--line);filter:none}
+.tags span{background:var(--acc2);color:var(--acc);border:1px solid rgba(0,225,255,.25)}
+.chip{background:transparent;border-color:var(--line);color:#d4d4d4}
+.chip[aria-pressed=true]{background:var(--acc);color:#0A0A0A;border-color:var(--acc)}
+.go{color:var(--acc)}
+.award{background:rgba(0,225,255,.12);color:var(--acc)}
+.bar{background:rgba(255,255,255,.08)}
+.bar i{background:var(--acc);box-shadow:0 0 10px rgba(0,225,255,.6)}
+.steps b{background:var(--acc);color:#0A0A0A}
+.req input,.req select,.req textarea{background:#262626;border-color:#404040;color:#fff}
+#reqMsg{color:var(--acc)}
+.info a,.info b{color:#fff}
+footer{border-top:1px solid var(--line);color:#8a8a8a}
+footer a{color:var(--acc)}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li><li><a href="#hire">외주 의뢰</a></li></ul>
+  <ul><li><a href="https://cqcllandingpage.web.app/">← CQCL</a></li><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li><li><a href="#hire">외주 의뢰</a></li></ul>
 </div></nav>
 
 <section class="band hero" id="home"><div class="wrap">
